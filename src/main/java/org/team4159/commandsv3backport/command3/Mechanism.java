@@ -6,6 +6,7 @@ package org.team4159.commandsv3backport.command3;
 
 import edu.wpi.first.units.measure.Time;
 import java.util.List;
+import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
 
 /**
@@ -128,6 +129,16 @@ public interface Mechanism {
      */
     default Command idleFor(Time duration) {
         return idle().withTimeout(duration);
+    }
+
+    /**
+     * Returns a command that idles this mechanism until the given condition becomes true.
+     *
+     * @param condition What condition the mechanism should wait for.
+     * @return A new idle command.
+     */
+    default Command idleUntil(BooleanSupplier condition) {
+        return idle().until(condition).withAutomaticName();
     }
 
     /**
