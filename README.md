@@ -10,7 +10,7 @@ Works on the roboRIO!
 
 ## Installation
 
-1. Delete old commands dependency
+1. Delete the old commands dependency
    - Delete the file in the `vendordeps` folder or use the WPILib GUI found on the left ribbon
 2. Open the WPILib command palette by clicking the logo in the top right
 3. Search for `Manage Vendor Libraries`
@@ -19,7 +19,7 @@ Works on the roboRIO!
 6. Ensure that all command dependencies are replaced
    - For example, hange every instance of `CommandScheduler.getInstance()` with `Scheduler.getDefault()` inside `Robot.java`
    - Make sure to clean up old imports
-7. Make sure to build the project
+7. Build the project
 8. You might have to clear your language server's cache and restart it
 
 ## Usage
