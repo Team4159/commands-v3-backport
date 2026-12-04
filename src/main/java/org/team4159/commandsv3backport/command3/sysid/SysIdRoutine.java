@@ -36,6 +36,8 @@ import org.team4159.commandsv3backport.command3.Mechanism;
  * then extracts the motor frames within the valid timestamp ranges. If a given test was run
  * multiple times in a single logfile, the user will need to select which of the tests to use for
  * the fit in the analysis tool.
+ *
+ * <p>This class is provided by the Commands v3 VendorDep
  */
 public class SysIdRoutine extends SysIdRoutineLog {
 
@@ -204,9 +206,15 @@ public class SysIdRoutine extends SysIdRoutineLog {
     /** Motor direction for a SysId test. */
     public enum Direction {
         /** Forward. */
-        FORWARD,
+        FORWARD(1.0),
         /** Reverse. */
-        REVERSE,
+        REVERSE(-1.0);
+
+        final double sign;
+
+        Direction(double sign) {
+            this.sign = sign;
+        }
     }
 
     /**
@@ -220,10 +228,7 @@ public class SysIdRoutine extends SysIdRoutineLog {
      * @return A command to run the test.
      */
     public Command quasistatic(Direction direction) {
-        double outputSign = switch (direction) {
-            case FORWARD -> 1.0;
-            case REVERSE -> -1.0;
-        };
+        double outputSign = direction.sign;
         State state = switch (direction) {
             case FORWARD -> State.kQuasistaticForward;
             case REVERSE -> State.kQuasistaticReverse;
@@ -255,10 +260,7 @@ public class SysIdRoutine extends SysIdRoutineLog {
      * @return A command to run the test.
      */
     public Command dynamic(Direction direction) {
-        double outputSign = switch (direction) {
-            case FORWARD -> 1.0;
-            case REVERSE -> -1.0;
-        };
+        double outputSign = direction.sign;
         State state = switch (direction) {
             case FORWARD -> State.kDynamicForward;
             case REVERSE -> State.kDynamicReverse;
