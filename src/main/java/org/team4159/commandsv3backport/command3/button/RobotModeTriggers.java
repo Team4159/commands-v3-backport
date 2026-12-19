@@ -51,4 +51,13 @@ public final class RobotModeTriggers {
     public static Trigger utility() {
         return new Trigger(RobotState::isUtilityEnabled);
     }
+
+    /**
+     * Returns a trigger that is true when the robot is enabled.
+     *
+     * @return A trigger that is true when the robot is enabled.
+     */
+    public static Trigger enabled() {
+        return new Trigger(RobotState::isEnabled);
+    }
 }
